@@ -1,0 +1,555 @@
+/* ============================
+   TODOLIST MVC - site.css
+   Mô hình MVC ASP.NET Core
+   ============================ */
+
+/* --- Google Font & Root Variables --- */
+:root {
+    --primary: #7c3aed;
+    --primary-dark: #5b21b6;
+    --primary-light: #ede9fe;
+    --accent: #a78bfa;
+    --success: #059669;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --text: #1f2937;
+    --border-radius: 12px;
+    --shadow: 0 4px 24px rgba(124, 58, 237, 0.08);
+    --shadow-lg: 0 8px 40px rgba(124, 58, 237, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f8f4ff 0%, #ede9fe 50%, #f0f4ff 100%);
+    min-height: 100vh;
+    color: var(--text);
+    margin: 0;
+}
+
+/* --- Navbar --- */
+.main-navbar {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0.75rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 16px rgba(124, 58, 237, 0.06);
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--primary) !important;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+
+.brand-icon {
+    background: var(--primary);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.nav-link {
+    color: var(--gray-700) !important;
+    font-weight: 500;
+    transition: color 0.2s;
+    padding: 0.5rem 1rem !important;
+    border-radius: 8px;
+}
+
+.nav-link:hover {
+    color: var(--primary) !important;
+    background: var(--primary-light);
+}
+
+.nav-link-add {
+    background: var(--primary) !important;
+    color: white !important;
+    margin-left: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+}
+
+.nav-link-add:hover {
+    background: var(--primary-dark) !important;
+    color: white !important;
+    transform: translateY(-1px);
+}
+
+/* --- Page Wrapper --- */
+.page-wrapper {
+    min-height: calc(100vh - 130px);
+}
+
+/* --- Card / Panel --- */
+.card-mvc {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--gray-200);
+    transition: box-shadow 0.2s;
+}
+
+.card-mvc:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+/* --- Page Header --- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.page-title-icon {
+    font-size: 1.4rem;
+}
+
+/* --- Badges --- */
+.badge-hoan-thanh {
+    background: #d1fae5;
+    color: var(--success);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge-chua-xong {
+    background: #fee2e2;
+    color: var(--danger);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* --- Table --- */
+.table-mvc {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-mvc thead th {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 1rem 1.25rem;
+    border: none;
+    letter-spacing: 0.3px;
+}
+
+.table-mvc thead th:first-child {
+    border-radius: 10px 0 0 0;
+}
+
+.table-mvc thead th:last-child {
+    border-radius: 0 10px 0 0;
+}
+
+.table-mvc tbody tr {
+    background: white;
+    transition: background 0.15s, transform 0.1s;
+}
+
+.table-mvc tbody tr:hover {
+    background: var(--primary-light);
+    transform: scale(1.003);
+}
+
+.table-mvc tbody td {
+    padding: 0.875rem 1.25rem;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: middle;
+    font-size: 0.95rem;
+}
+
+.table-mvc tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-mvc tbody tr:last-child td:first-child {
+    border-radius: 0 0 0 10px;
+}
+
+.table-mvc tbody tr:last-child td:last-child {
+    border-radius: 0 0 10px 0;
+}
+
+/* --- Action Links in Table --- */
+.action-links {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.btn-action {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.btn-action-edit {
+    color: var(--primary);
+    border-color: var(--accent);
+    background: var(--primary-light);
+}
+
+.btn-action-edit:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.btn-action-detail {
+    color: #0369a1;
+    border-color: #bae6fd;
+    background: #f0f9ff;
+}
+
+.btn-action-detail:hover {
+    background: #0369a1;
+    color: white;
+    border-color: #0369a1;
+}
+
+.btn-action-delete {
+    color: var(--danger);
+    border-color: #fecaca;
+    background: #fff5f5;
+}
+
+.btn-action-delete:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+}
+
+/* --- Form --- */
+.form-section {
+    max-width: 540px;
+}
+
+.form-label-mvc {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+}
+
+.form-control-mvc {
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 0.625rem 1rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    background: white;
+    color: var(--text);
+}
+
+.form-control-mvc:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    outline: none;
+}
+
+.form-control-mvc.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control-mvc[readonly] {
+    background: var(--gray-100);
+    color: var(--gray-600);
+}
+
+.form-check-mvc {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.form-check-mvc:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.form-check-input-mvc {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+    cursor: pointer;
+    margin: 0;
+}
+
+.form-check-label-mvc {
+    font-weight: 500;
+    color: var(--gray-700);
+    cursor: pointer;
+    margin: 0;
+}
+
+/* --- Buttons --- */
+.btn-primary-mvc {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.625rem 1.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.btn-primary-mvc:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+    color: white;
+}
+
+.btn-secondary-mvc {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    border: 2px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 0.625rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.btn-secondary-mvc:hover {
+    background: var(--gray-200);
+    color: var(--gray-800);
+}
+
+.btn-danger-mvc {
+    background: linear-gradient(135deg, var(--danger) 0%, #b91c1c 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.625rem 1.75rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.btn-danger-mvc:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+    color: white;
+}
+
+.btn-group-mvc {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* --- Alert --- */
+.alert-custom {
+    border-radius: 10px;
+    border: none;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alert-icon {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* --- Detail Card --- */
+.detail-row {
+    display: flex;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-100);
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.detail-row:last-of-type {
+    border-bottom: none;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: var(--gray-600);
+    font-size: 0.88rem;
+    min-width: 180px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-value {
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* --- Delete Confirm --- */
+.delete-warning {
+    background: #fff5f5;
+    border: 2px dashed #fecaca;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.task-name-highlight {
+    font-weight: 700;
+    color: var(--gray-800);
+    background: var(--primary-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+/* --- Empty State --- */
+.empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--gray-600);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.35;
+}
+
+.empty-state-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+/* --- Footer --- */
+.site-footer {
+    background: white;
+    border-top: 1px solid var(--gray-200);
+    padding: 1.25rem 0;
+    color: var(--gray-600);
+    font-size: 0.875rem;
+    margin-top: 2rem;
+}
+
+/* --- Validation --- */
+.field-validation-error {
+    color: var(--danger);
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-top: 4px;
+    display: block;
+}
+
+.mb-form {
+    margin-bottom: 1.25rem;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.4rem;
+    }
+
+    .card-mvc {
+        padding: 1.25rem;
+    }
+
+    .table-mvc thead th,
+    .table-mvc tbody td {
+        padding: 0.75rem 0.875rem;
+        font-size: 0.875rem;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .detail-label {
+        min-width: unset;
+    }
+}

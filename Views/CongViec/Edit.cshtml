@@ -1,0 +1,62 @@
+@model TodoListMVC.Models.CongViec
+
+@{
+    ViewData["Title"] = "Sửa công việc";
+}
+
+<div class="card-mvc">
+    <div class="page-header">
+        <h1 class="page-title">
+            <span class="page-title-icon">✏️</span>
+            Sửa công việc
+        </h1>
+    </div>
+
+    <div class="form-section">
+        <form asp-action="Edit" asp-route-id="@Model.MaCongViec" method="post" id="form-sua">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-form">
+                <label asp-for="MaCongViec" class="form-label-mvc">Mã công việc</label>
+                <input asp-for="MaCongViec"
+                       class="form-control-mvc"
+                       id="input-ma-cv-sua"
+                       type="number"
+                       readonly />
+                <span asp-validation-for="MaCongViec" class="field-validation-error"></span>
+            </div>
+
+            <div class="mb-form">
+                <label asp-for="TenCongViec" class="form-label-mvc">Tên công việc</label>
+                <input asp-for="TenCongViec"
+                       class="form-control-mvc"
+                       id="input-ten-cv-sua"
+                       placeholder="Nhập tên công việc..." />
+                <span asp-validation-for="TenCongViec" class="field-validation-error"></span>
+            </div>
+
+            <div class="mb-form">
+                <label class="form-check-mvc">
+                    <input asp-for="TrangThaiHoanThanh"
+                           class="form-check-input-mvc"
+                           id="chk-trang-thai-sua"
+                           type="checkbox" />
+                    <span class="form-check-label-mvc">Trạng thái hoàn thành</span>
+                </label>
+            </div>
+
+            <div class="btn-group-mvc">
+                <button type="submit" class="btn-primary-mvc" id="btn-cap-nhat">
+                    ✓ Cập nhật
+                </button>
+                <a asp-action="Index" class="btn-secondary-mvc" id="btn-quay-lai-sua">
+                    ← Quay lại danh sách
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,56 @@
+@model TodoListMVC.Models.CongViec
+
+@{
+    ViewData["Title"] = "Xóa công việc";
+}
+
+<div class="card-mvc">
+    <div class="page-header">
+        <h1 class="page-title">
+            <span class="page-title-icon">🗑</span>
+            Xác nhận xóa công việc
+        </h1>
+    </div>
+
+    <div class="delete-warning" id="delete-warning-box">
+        ⚠️ Bạn có chắc chắn muốn xóa công việc
+        <span class="task-name-highlight">@Model.TenCongViec</span> không?
+        Hành động này không thể hoàn tác!
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">Mã công việc</span>
+        <span class="detail-value" id="del-ma-cv"><strong>#@Model.MaCongViec</strong></span>
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">Tên công việc</span>
+        <span class="detail-value" id="del-ten-cv">@Model.TenCongViec</span>
+    </div>
+
+    <div class="detail-row">
+        <span class="detail-label">Trạng thái hoàn thành</span>
+        <span class="detail-value" id="del-trang-thai">
+            @if (Model.TrangThaiHoanThanh)
+            {
+                <span class="badge-hoan-thanh">✓ Đã hoàn thành</span>
+            }
+            else
+            {
+                <span class="badge-chua-xong">○ Chưa hoàn thành</span>
+            }
+        </span>
+    </div>
+
+    <form asp-action="Delete" asp-route-id="@Model.MaCongViec" method="post" id="form-xoa">
+        @Html.AntiForgeryToken()
+        <div class="btn-group-mvc">
+            <button type="submit" class="btn-danger-mvc" id="btn-xac-nhan-xoa">
+                🗑 Xác nhận xóa
+            </button>
+            <a asp-action="Index" class="btn-secondary-mvc" id="btn-huy-xoa">
+                ✕ Hủy bỏ
+            </a>
+        </div>
+    </form>
+</div>

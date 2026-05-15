@@ -1,0 +1,81 @@
+@model IEnumerable<TodoListMVC.Models.CongViec>
+
+@{
+    ViewData["Title"] = "Danh sách công việc";
+}
+
+<div class="card-mvc">
+    <div class="page-header">
+        <h1 class="page-title">
+            <span class="page-title-icon">📋</span>
+            Danh sách công việc
+        </h1>
+        <a asp-action="Create" class="btn-primary-mvc" id="btn-them-moi">
+            ＋ Thêm mới công việc
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon">📭</div>
+            <p class="empty-state-title">Chưa có công việc nào.</p>
+            <p>Bấm <strong>Thêm mới công việc</strong> để bắt đầu!</p>
+        </div>
+    }
+    else
+    {
+        <div style="overflow-x:auto;">
+            <table class="table-mvc" id="tbl-danh-sach">
+                <thead>
+                    <tr>
+                        <th>Mã công việc</th>
+                        <th>Tên công việc</th>
+                        <th style="text-align:center;">Trạng thái hoàn thành</th>
+                        <th style="text-align:center;">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cv in Model)
+                    {
+                        <tr>
+                            <td><strong>@cv.MaCongViec</strong></td>
+                            <td>@cv.TenCongViec</td>
+                            <td style="text-align:center;">
+                                @if (cv.TrangThaiHoanThanh)
+                                {
+                                    <span class="badge-hoan-thanh">✓ Hoàn thành</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-chua-xong">○ Chưa xong</span>
+                                }
+                            </td>
+                            <td style="text-align:center;">
+                                <div class="action-links" style="justify-content:center;">
+                                    <a asp-action="Edit" asp-route-id="@cv.MaCongViec"
+                                       class="btn-action btn-action-edit" id="btn-sua-@cv.MaCongViec">
+                                        ✏️ Sửa
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@cv.MaCongViec"
+                                       class="btn-action btn-action-detail" id="btn-ct-@cv.MaCongViec">
+                                        🔍 Chi tiết
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@cv.MaCongViec"
+                                       class="btn-action btn-action-delete" id="btn-xoa-@cv.MaCongViec">
+                                        🗑 Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div style="margin-top: 1rem; color: var(--gray-600); font-size: 0.875rem;">
+            Tổng: <strong>@Model.Count()</strong> công việc &nbsp;|&nbsp;
+            Hoàn thành: <strong>@Model.Count(c => c.TrangThaiHoanThanh)</strong> &nbsp;|&nbsp;
+            Chưa xong: <strong>@Model.Count(c => !c.TrangThaiHoanThanh)</strong>
+        </div>
+    }
+</div>
